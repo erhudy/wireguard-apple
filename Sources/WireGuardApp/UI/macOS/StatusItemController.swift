@@ -10,6 +10,12 @@ class StatusItemController {
         }
     }
 
+    private static let isIconHiddenKey = "isMenuBarIconHidden"
+
+    static var isIconHidden: Bool {
+        return UserDefaults.standard.bool(forKey: isIconHiddenKey)
+    }
+
     let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let statusBarImageWhenActive = NSImage(named: "StatusBarIcon")!
     private let statusBarImageWhenInactive = NSImage(named: "StatusBarIconDimmed")!
@@ -23,7 +29,13 @@ class StatusItemController {
     private var animationTimer: Timer?
 
     init() {
+        statusItem.isVisible = !StatusItemController.isIconHidden
         updateStatusItemImage()
+    }
+
+    func setIconHidden(_ isHidden: Bool) {
+        UserDefaults.standard.set(isHidden, forKey: StatusItemController.isIconHiddenKey)
+        statusItem.isVisible = !isHidden
     }
 
     func updateStatusItemImage() {

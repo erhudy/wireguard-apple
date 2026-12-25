@@ -11,6 +11,12 @@ class ManageTunnelsRootViewController: NSViewController {
     let tunnelDetailContainerView = NSView()
     var tunnelDetailContentVC: NSViewController?
 
+    let menuBarIconCheckbox: NSButton = {
+        let checkbox = NSButton(checkboxWithTitle: tr("macShowMenuBarIcon"), target: NSApp.delegate, action: #selector(AppDelegate.menuBarIconCheckboxToggled(_:)))
+        checkbox.state = StatusItemController.isIconHidden ? .off : .on
+        return checkbox
+    }()
+
     init(tunnelsManager: TunnelsManager) {
         self.tunnelsManager = tunnelsManager
         super.init(nibName: nil, bundle: nil)
@@ -43,16 +49,20 @@ class ManageTunnelsRootViewController: NSViewController {
         addChild(tunnelsListVC!)
         view.addSubview(tunnelsListView)
         view.addSubview(tunnelDetailContainerView)
+        view.addSubview(menuBarIconCheckbox)
 
         tunnelsListView.translatesAutoresizingMaskIntoConstraints = false
         tunnelDetailContainerView.translatesAutoresizingMaskIntoConstraints = false
+        menuBarIconCheckbox.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
             tunnelsListView.topAnchor.constraint(equalTo: container.topAnchor),
-            tunnelsListView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            menuBarIconCheckbox.topAnchor.constraint(equalTo: tunnelsListView.bottomAnchor, constant: centralSpacing),
+            menuBarIconCheckbox.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            menuBarIconCheckbox.bottomAnchor.constraint(equalTo: container.bottomAnchor),
             tunnelsListView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
             tunnelDetailContainerView.topAnchor.constraint(equalTo: container.topAnchor),
-            tunnelDetailContainerView.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+            tunnelDetailContainerView.bottomAnchor.constraint(equalTo: tunnelsListView.bottomAnchor),
             tunnelDetailContainerView.leadingAnchor.constraint(equalTo: tunnelsListView.trailingAnchor, constant: centralSpacing),
             tunnelDetailContainerView.trailingAnchor.constraint(equalTo: container.trailingAnchor)
         ])

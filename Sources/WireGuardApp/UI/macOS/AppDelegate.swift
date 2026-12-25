@@ -86,9 +86,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let alert = NSAlert()
         alert.messageText = tr("macConfirmAndQuitAlertMessage")
         if let currentTunnel = tunnelsTracker?.currentTunnel, currentTunnel.status == .active || currentTunnel.status == .activating {
-            alert.informativeText = tr(format: "macConfirmAndQuitInfoWithActiveTunnel (%@)", currentTunnel.name)
+            alert.informativeText = tr(format: StatusItemController.isIconHidden ? "macConfirmAndQuitInfoWithActiveTunnelIconHidden (%@)" : "macConfirmAndQuitInfoWithActiveTunnel (%@)", currentTunnel.name)
         } else {
-            alert.informativeText = tr("macConfirmAndQuitAlertInfo")
+            alert.informativeText = tr(StatusItemController.isIconHidden ? "macConfirmAndQuitAlertInfoIconHidden" : "macConfirmAndQuitAlertInfo")
         }
         alert.addButton(withTitle: tr("macConfirmAndQuitAlertCloseWindow"))
         alert.addButton(withTitle: tr("macConfirmAndQuitAlertQuitWireGuard"))
@@ -107,6 +107,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
         }
+    }
+
+    @objc func menuBarIconCheckboxToggled(_ sender: NSButton) {
+        statusItemController?.setIconHidden(sender.state == .off)
     }
 
     @objc func quit() {
