@@ -34,8 +34,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             isLaunchedAtLogin = LaunchedAtLoginDetector.isLaunchedAtLogin(openAppleEvent: appleEvent)
         }
 
+        // The system launches the app in the background to run a Control Center toggle
+        let isDefaultLaunch = aNotification.userInfo?[NSApplication.launchIsDefaultUserInfoKey] as? Bool ?? true
+        let isLaunchedInBackground = isLaunchedAtLogin || !isDefaultLaunch || NSAppleEventManager.shared().currentAppleEvent == nil
+        wg_log(.debug, message: "Launched in background: \(isLaunchedInBackground) (at login: \(isLaunchedAtLogin), default launch: \(isDefaultLaunch))")
+
         NSApp.mainMenu = MainMenu()
-        setDockIconAndMainMenuVisibility(isVisible: !isLaunchedAtLogin)
+        setDockIconAndMainMenuVisibility(isVisible: !isLaunchedInBackground)
 
         TunnelsManager.create { [weak self] result in
             guard let self = self else { return }
@@ -54,15 +59,27 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 tunnelsTracker.statusMenu = statusMenu
                 tunnelsTracker.statusItemController = statusItemController
 
+                let controlCoordinator = TunnelControlCoordinator(tunnelsManager: tunnelsManager)
+                tunnelsTracker.controlCoordinator = controlCoordinator
+                TunnelControlActions.handler = { [weak controlCoordinator] tunnelName, isOn in
+                    guard let controlCoordinator = controlCoordinator else { throw TunnelControlError.appNotReady }
+                    try await controlCoordinator.setTunnel(named: tunnelName, isOn: isOn)
+                }
+
                 self.tunnelsManager = tunnelsManager
                 self.tunnelsTracker = tunnelsTracker
                 self.statusItemController = statusItemController
 
-                if !isLaunchedAtLogin {
+                if !isLaunchedInBackground {
                     self.showManageTunnelsWindow(completion: nil)
                 }
             }
         }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        showManageTunnelsWindow(completion: nil)
+        return false
     }
 
     @objc func confirmAndQuit() {

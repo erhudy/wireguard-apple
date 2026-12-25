@@ -205,6 +205,13 @@
 		6FFA5DA021958ECC0001E2F7 /* ErrorNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FFA5D9F21958ECC0001E2F7 /* ErrorNotifier.swift */; };
 		6FFA5DA42197085D0001E2F7 /* ActivateOnDemandOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FFA5DA32197085D0001E2F7 /* ActivateOnDemandOption.swift */; };
 		6FFACD2021E4D8D500E9A2A5 /* ParseError+WireGuardAppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FFACD1E21E4D89600E9A2A5 /* ParseError+WireGuardAppError.swift */; };
+		C7C000000000000000000028 /* TunnelControlStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C000000000000000000014 /* TunnelControlStore.swift */; };
+		C7C000000000000000000029 /* TunnelControlStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C000000000000000000014 /* TunnelControlStore.swift */; };
+		C7C00000000000000000002A /* TunnelControlIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C000000000000000000015 /* TunnelControlIntents.swift */; };
+		C7C00000000000000000002B /* TunnelControlIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C000000000000000000015 /* TunnelControlIntents.swift */; };
+		C7C00000000000000000002C /* WireGuardControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C000000000000000000016 /* WireGuardControls.swift */; };
+		C7C00000000000000000002F /* TunnelControlCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C000000000000000000019 /* TunnelControlCoordinator.swift */; };
+		C7C00000000000000000000A /* WireGuardControls.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C7C000000000000000000002 /* WireGuardControls.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -243,6 +250,13 @@
 			remoteGlobalIDString = 6FDEF7DD21846BC100D8FBF6;
 			remoteInfo = WireGuardGoBridge;
 		};
+		C7C000000000000000000008 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6FF4AC0C211EC46F002C96EB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C7C000000000000000000001;
+			remoteInfo = WireGuardControlsmacOS;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -275,6 +289,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				6FB1BD9921D4BFE700A991BF /* WireGuardNetworkExtension.appex in Embed App Extensions */,
+				C7C00000000000000000000A /* WireGuardControls.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -440,6 +455,13 @@
 		6FFA5D9F21958ECC0001E2F7 /* ErrorNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorNotifier.swift; sourceTree = "<group>"; };
 		6FFA5DA32197085D0001E2F7 /* ActivateOnDemandOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivateOnDemandOption.swift; sourceTree = "<group>"; };
 		6FFACD1E21E4D89600E9A2A5 /* ParseError+WireGuardAppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ParseError+WireGuardAppError.swift"; sourceTree = "<group>"; };
+		C7C000000000000000000014 /* TunnelControlStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelControlStore.swift; sourceTree = "<group>"; };
+		C7C000000000000000000015 /* TunnelControlIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelControlIntents.swift; sourceTree = "<group>"; };
+		C7C000000000000000000016 /* WireGuardControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireGuardControls.swift; sourceTree = "<group>"; };
+		C7C000000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C7C000000000000000000018 /* WireGuardControls.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WireGuardControls.entitlements; sourceTree = "<group>"; };
+		C7C000000000000000000019 /* TunnelControlCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelControlCoordinator.swift; sourceTree = "<group>"; };
+		C7C000000000000000000002 /* WireGuardControls.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WireGuardControls.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -689,6 +711,7 @@
 				6FBA101621D655340051C35F /* StatusMenu.swift */,
 				6F3E02E8228000F6001FE7E3 /* MainMenu.swift */,
 				6F89E17B21F090CC00C97BB9 /* TunnelsTracker.swift */,
+				C7C000000000000000000019 /* TunnelControlCoordinator.swift */,
 				6FBA104121D6BC210051C35F /* ErrorPresenter.swift */,
 				6FCD99AE21E0EA1700BA4C82 /* ImportPanelPresenter.swift */,
 				6F2449E7226587B80047B9E9 /* MacAppStoreUpdateDetector.swift */,
@@ -767,6 +790,7 @@
 				6F5D0C432183B4A4000F85AD /* Shared */,
 				6FF4AC16211EC46F002C96EB /* WireGuardApp */,
 				6F5D0C1B218352EF000F85AD /* WireGuardNetworkExtension */,
+				C7C00000000000000000000B /* WireGuardControls */,
 				585B10452577E293004F691E /* WireGuardKit */,
 				585B10532577E293004F691E /* WireGuardKitC */,
 				6FF4AC15211EC46F002C96EB /* Products */,
@@ -781,6 +805,7 @@
 				6F5D0C1A218352EF000F85AD /* WireGuardNetworkExtension.appex */,
 				6FB1BD5D21D2607A00A991BF /* WireGuard.app */,
 				6FB1BD9121D4BFE600A991BF /* WireGuardNetworkExtension.appex */,
+				C7C000000000000000000002 /* WireGuardControls.appex */,
 				6F70E22922106A2D008BDFB4 /* WireGuardLoginItemHelper.app */,
 			);
 			name = Products;
@@ -811,6 +836,19 @@
 				6FF4AC462120B9E0002C96EB /* NetworkExtension.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C7C00000000000000000000B /* WireGuardControls */ = {
+			isa = PBXGroup;
+			children = (
+				C7C000000000000000000014 /* TunnelControlStore.swift */,
+				C7C000000000000000000015 /* TunnelControlIntents.swift */,
+				C7C000000000000000000016 /* WireGuardControls.swift */,
+				C7C000000000000000000017 /* Info.plist */,
+				C7C000000000000000000018 /* WireGuardControls.entitlements */,
+			);
+			name = WireGuardControls;
+			path = Sources/WireGuardControls;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -901,6 +939,7 @@
 			dependencies = (
 				6F70E23B22109DD3008BDFB4 /* PBXTargetDependency */,
 				6FB1BD9821D4BFE700A991BF /* PBXTargetDependency */,
+				C7C000000000000000000009 /* PBXTargetDependency */,
 			);
 			name = WireGuardmacOS;
 			packageProductDependencies = (
@@ -953,6 +992,21 @@
 			productName = WireGuard;
 			productReference = 6FF4AC14211EC46F002C96EB /* WireGuard.app */;
 			productType = "com.apple.product-type.application";
+		};
+		C7C000000000000000000001 /* WireGuardControlsmacOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C7C000000000000000000005 /* Build configuration list for PBXNativeTarget "WireGuardControlsmacOS" */;
+			buildPhases = (
+				C7C000000000000000000003 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WireGuardControlsmacOS;
+			productName = WireGuardControls;
+			productReference = C7C000000000000000000002 /* WireGuardControls.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -1058,6 +1112,7 @@
 				6FDEF7DD21846BC100D8FBF6 /* WireGuardGoBridgeiOS */,
 				6FB1BD5C21D2607A00A991BF /* WireGuardmacOS */,
 				6FB1BD9021D4BFE600A991BF /* WireGuardNetworkExtensionmacOS */,
+				C7C000000000000000000001 /* WireGuardControlsmacOS */,
 				6FDAA03421CE69D000FA6925 /* WireGuardGoBridgemacOS */,
 				6F70E22822106A2D008BDFB4 /* WireGuardmacOSLoginItemHelper */,
 			);
@@ -1327,6 +1382,9 @@
 				6FB1BDD921D50F5300A991BF /* LocalizationHelper.swift in Sources */,
 				585B10602577E293004F691E /* PeerConfiguration.swift in Sources */,
 				6F89E17C21F090CC00C97BB9 /* TunnelsTracker.swift in Sources */,
+				C7C000000000000000000029 /* TunnelControlStore.swift in Sources */,
+				C7C00000000000000000002B /* TunnelControlIntents.swift in Sources */,
+				C7C00000000000000000002F /* TunnelControlCoordinator.swift in Sources */,
 				6B62E460220A6FA900EF34A6 /* PrivateDataConfirmation.swift in Sources */,
 				6FCD99B121E0EDA900BA4C82 /* TunnelEditViewController.swift in Sources */,
 				6FB17946222FD5960018AE71 /* OnDemandWiFiControls.swift in Sources */,
@@ -1467,6 +1525,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C7C000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7C000000000000000000028 /* TunnelControlStore.swift in Sources */,
+				C7C00000000000000000002A /* TunnelControlIntents.swift in Sources */,
+				C7C00000000000000000002C /* WireGuardControls.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1494,6 +1562,11 @@
 			isa = PBXTargetDependency;
 			target = 6FDEF7DD21846BC100D8FBF6 /* WireGuardGoBridgeiOS */;
 			targetProxy = 6FDEF7E121846C0000D8FBF6 /* PBXContainerItemProxy */;
+		};
+		C7C000000000000000000009 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C7C000000000000000000001 /* WireGuardControlsmacOS */;
+			targetProxy = C7C000000000000000000008 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1899,6 +1972,54 @@
 			};
 			name = Release;
 		};
+		C7C000000000000000000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Sources/WireGuardControls/WireGuardControls.entitlements;
+				CODE_SIGN_IDENTITY = "Mac Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/WireGuardControls/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID_MACOS).controls";
+				PRODUCT_NAME = WireGuardControls;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C7C000000000000000000007 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Sources/WireGuardControls/WireGuardControls.entitlements;
+				CODE_SIGN_IDENTITY = "Mac Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Sources/WireGuardControls/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID_MACOS).controls";
+				PRODUCT_NAME = WireGuardControls;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1970,6 +2091,15 @@
 			buildConfigurations = (
 				6FF4AC27211EC472002C96EB /* Debug */,
 				6FF4AC28211EC472002C96EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C7C000000000000000000005 /* Build configuration list for PBXNativeTarget "WireGuardControlsmacOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7C000000000000000000006 /* Debug */,
+				C7C000000000000000000007 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

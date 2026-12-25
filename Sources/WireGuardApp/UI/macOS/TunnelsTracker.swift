@@ -21,6 +21,7 @@ class TunnelsTracker {
         }
     }
     weak var manageTunnelsRootVC: ManageTunnelsRootViewController?
+    var controlCoordinator: TunnelControlCoordinator?
 
     private var tunnelsManager: TunnelsManager
     private var tunnelStatusObservers = [AnyObject]()
@@ -70,10 +71,12 @@ extension TunnelsTracker: TunnelsManagerListDelegate {
 
         statusMenu?.insertTunnelMenuItem(for: tunnel, at: index)
         manageTunnelsRootVC?.tunnelsListVC?.tunnelAdded(at: index)
+        controlCoordinator?.tunnelsChanged()
     }
 
     func tunnelModified(at index: Int) {
         manageTunnelsRootVC?.tunnelsListVC?.tunnelModified(at: index)
+        controlCoordinator?.tunnelsChanged()
     }
 
     func tunnelMoved(from oldIndex: Int, to newIndex: Int) {
@@ -82,6 +85,7 @@ extension TunnelsTracker: TunnelsManagerListDelegate {
 
         statusMenu?.moveTunnelMenuItem(from: oldIndex, to: newIndex)
         manageTunnelsRootVC?.tunnelsListVC?.tunnelMoved(from: oldIndex, to: newIndex)
+        controlCoordinator?.tunnelsChanged()
     }
 
     func tunnelRemoved(at index: Int, tunnel: TunnelContainer) {
@@ -89,6 +93,7 @@ extension TunnelsTracker: TunnelsManagerListDelegate {
 
         statusMenu?.removeTunnelMenuItem(at: index)
         manageTunnelsRootVC?.tunnelsListVC?.tunnelRemoved(at: index)
+        controlCoordinator?.tunnelsChanged()
     }
 }
 
